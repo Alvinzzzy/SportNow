@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>SportNow – Iniciar sesión</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <nav class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="index.html">
+        <img src="assets/logo.svg" alt="SportNow">
+        <strong><b>Sport</b>Now</strong>
+      </a>
+      <a href="index.html">Inicio</a>
+      <span class="nav-spacer"></span>
+      <span id="nav-user" class="muted"></span>
+      <a id="nav-login" href="#" style="display:none">Iniciar sesión</a>
+      <a id="nav-logout" href="#" style="display:none">Salir</a>
+    </div>
+  </nav>
+
+  <form class="form">
+    <h2>Iniciar sesión</h2>
+    <div class="row">
+      <div>
+        <label>Email</label>
+        <input id="email" type="email" placeholder="tu@correo.com" required>
+      </div>
+      <div>
+        <label>Contraseña</label>
+        <input id="password" type="password" placeholder="••••••••" required>
+      </div>
+    </div>
+    <div style="margin-top:.8rem; display:flex; gap:.6rem; flex-wrap:wrap">
+      <button id="btn-login-email" class="btn" type="button">Entrar</button>
+      <button id="btn-google" class="btn" type="button">Entrar con Google</button>
+      <!-- Si quieres Facebook, agrega SDK Facebook + Firebase providers -->
+    </div>
+    <p class="muted" style="margin-top:.6rem">¿Aún no tienes cuenta? Regístrate como
+      <a href="register_jugador.html">Jugador</a> o <a href="register_scout.html">Scout</a>.
+    </p>
+  </form>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>SportNow – Registro Scout</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <nav class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="index.html">
+        <img src="assets/logo.svg" alt="SportNow">
+        <strong><b>Sport</b>Now</strong>
+      </a>
+      <a href="index.html">Inicio</a>
+      <span class="nav-spacer"></span>
+      <span id="nav-user" class="muted"></span>
+      <a id="nav-login" href="login.html">Iniciar sesión</a>
+      <a id="nav-logout" href="#" style="display:none">Salir</a>
+    </div>
+  </nav>
+
+  <form class="form">
+    <h2>Registro – Scout</h2>
+    <div class="row">
+      <div>
+        <label>Nombre*</label>
+        <input id="name" required>
+      </div>
+      <div>
+        <label>Organización / Club</label>
+        <input id="organization">
+      </div>
+      <div>
+        <label>Deportes de interés</label>
+        <input id="sports" placeholder="Fútbol, Tenis...">
+      </div>
+      <div>
+        <label>Foto (opcional)</label>
+        <input id="photoFile" type="file" accept="image/*">
+      </div>
+      <div>
+        <label>Biografía</label>
+        <textarea id="bio" rows="4" placeholder="Experiencia, categorías..."></textarea>
+      </div>
+      <div>
+        <label>Email*</label>
+        <input id="email" type="email" required>
+      </div>
+      <div>
+        <label>Contraseña*</label>
+        <input id="password" type="password" required>
+      </div>
+    </div>
+    <div style="margin-top:.8rem">
+      <button id="btn-register-scout" class="btn" type="button">Crear cuenta de Scout</button>
+    </div>
+  </form>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

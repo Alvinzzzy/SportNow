@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>SportNow – Inicio</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <!-- NAV -->
+  <nav class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="index.html">
+        <img src="assets/logo.svg" alt="SportNow">
+        <strong><b>Sport</b>Now</strong>
+      </a>
+      <a href="index.html">Inicio</a>
+      <a href="register_jugador.html">Registro Jugador</a>
+      <a href="register_scout.html">Registro Scout</a>
+      <a href="galeria.html">Galería</a>
+      <a href="scouts.html">Scouts</a>
+      <a href="noticias.html">Noticias</a>
+      <span class="nav-spacer"></span>
+      <span id="nav-user" class="muted"></span>
+      <a id="nav-login" href="login.html">Iniciar sesión</a>
+      <a id="nav-logout" href="#" style="display:none">Salir</a>
+    </div>
+  </nav>
+
+  <div class="layout">
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <h3>Panel Interactable</h3>
+      <p class="muted">Busca deportistas, scouts o clubes por filtros.</p>
+
+      <hr style="border-color:#262a36;margin:1rem 0"/>
+
+      <h3>Buscar perfiles</h3>
+      <form id="form-sidebar">
+        <label>Tipo de usuario</label>
+        <select name="role">
+          <option value="">Todos</option>
+          <option value="player">Deportista</option>
+          <option value="scout">Scout</option>
+        </select>
+
+        <label>Deporte</label>
+        <input type="text" name="sport" placeholder="Fútbol, Tenis, etc.">
+
+        <label>Género</label>
+        <select name="gender">
+          <option value="">Todos</option>
+          <option value="masculino">Masculino</option>
+          <option value="femenino">Femenino</option>
+          <option value="otro">Otro</option>
+        </select>
+
+        <label>Categoría</label>
+        <input type="text" name="category" placeholder="Profesional, Sub-20...">
+
+        <button type="button" class="btn" onclick="buscarSidebar('form-sidebar','resultados')">Buscar</button>
+      </form>
+    </aside>
+
+    <!-- MAIN -->
+    <section class="main">
+      <div class="hero">
+        <h1>Bienvenido a SportNow</h1>
+        <p>Conecta talento deportivo con oportunidades reales. Explora perfiles, guarda favoritos y envía propuestas.</p>
+      </div>
+
+      <h3 style="margin:1rem 0 .6rem">Resultados</h3>
+      <div id="resultados" class="grid"></div>
+    </section>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+  <script type="module">
+    import { buscarSidebar } from './js/main.js';
+    // primera carga: todos los perfiles visibles
+    window.buscarSidebar = buscarSidebar;
+    buscarSidebar('form-sidebar','resultados');
+  </script>
+</body>
+</html>

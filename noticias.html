@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>SportNow – Noticias</title>
+  <link rel="stylesheet" href="css/estilos.css">
+  <style>
+    .news{ display:grid; gap:1rem; grid-template-columns:repeat(auto-fill, minmax(320px,1fr)); }
+    .news article{ background:var(--glass); border:1px solid var(--stroke); border-radius:20px; overflow:hidden }
+    .news img{ width:100%; height:180px; object-fit:cover; display:block; background:#0f1116 }
+    .news .pad{ padding:.8rem }
+    .chip{ display:inline-flex; padding:.15rem .5rem; border:1px solid var(--stroke); border-radius:999px; font-size:.75rem; color:var(--muted) }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="index.html">
+        <img src="assets/logo.svg" alt="SportNow">
+        <strong><b>Sport</b>Now</strong>
+      </a>
+      <a href="index.html">Inicio</a>
+      <a href="galeria.html">Galería</a>
+      <a href="scouts.html">Scouts</a>
+      <span class="nav-spacer"></span>
+      <span id="nav-user" class="muted"></span>
+      <a id="nav-login" href="login.html">Iniciar sesión</a>
+      <a id="nav-logout" href="#" style="display:none">Salir</a>
+    </div>
+  </nav>
+
+  <main class="layout" style="grid-template-columns:1fr">
+    <section class="main">
+      <div class="hero">
+        <h1>Noticias deportivas</h1>
+        <p class="muted">Feed curado desde la comunidad y administradores.</p>
+      </div>
+      <div id="news" class="news" style="margin-top:1rem"></div>
+    </section>
+  </main>
+
+  <script type="module">
+    import { firebaseConfig } from './firebase-config.js';
+    import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
+    import { getFirestore, collection, getDocs, query, orderBy, limit } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
+    import { getAuth, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+    const auth = getAuth(app);
+
+    const newsEl = document.getElementById('news');
+
+    async function loadNews(){
+      const q = query(collection(db,'news'), orderBy('createdAt','desc'), limit(40));
+      const snap = await getDocs(q);
+      const items = [];
+      snap.forEach(d=> items.push(d.data()));
+      newsEl.innerHTML = items.length ? items.map(n=>`
+        <article>
+          ${n.imageUrl ? `<img src="${n.imageUrl}" alt="">` : ''}
+          <div class="pad">
+            ${n.sport ? `<span class="chip">${n.sport}</span>`:''}
+            <h3 style="margin:.3rem 0 .4rem">${n.title||''}</h3>
+            <p class="muted">${n.summary||''}</p>
+            ${n.url ? `<p style="margin:.6rem 0 0"><a class="btn" target="_blank" href="${n.url}">Leer más</a></p>`:''}
+          </div>
+        </article>
+      `).join('') : `<p class="muted">No hay noticias aún.</p>`;
+    }
+
+    // navbar user
+    function setUserNav(user){
+      const loginBtn = document.querySelector('#nav-login');
+      const logoutBtn = document.querySelector('#nav-logout');
+      const userSpan = document.querySelector('#nav-user');
+      if (!loginBtn) return;
+      if (user){
+        loginBtn.style.display='none';
+        logoutBtn.style.display='inline-flex';
+        userSpan.textContent = user.email;
+        userSpan.style.display='inline-flex';
+      } else {
+        loginBtn.style.display='inline-flex';
+        logoutBtn.style.display='none';
+        userSpan.style.display='none';
+      }
+    }
+    onAuthStateChanged(auth, setUserNav);
+
+    loadNews();
+  </script>
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>SportNow – Scouts</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <nav class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="index.html">
+        <img src="assets/logo.svg" alt="SportNow">
+        <strong><b>Sport</b>Now</strong>
+      </a>
+      <a href="index.html">Inicio</a>
+      <a href="galeria.html">Galería</a>
+      <span class="nav-spacer"></span>
+      <span id="nav-user" class="muted"></span>
+      <a id="nav-login" href="login.html">Iniciar sesión</a>
+      <a id="nav-logout" href="#" style="display:none">Salir</a>
+    </div>
+  </nav>
+
+  <main class="layout" style="grid-template-columns:1fr">
+    <section class="main">
+      <div class="hero">
+        <h1>Scouts</h1>
+        <p class="muted">Reclutadores y representantes registrados.</p>
+      </div>
+      <div id="list" class="grid" style="margin-top:1rem"></div>
+    </section>
+  </main>
+
+  <script type="module" src="js/main.js"></script>
+  <script type="module">
+    import { loadScouts } from './js/main.js';
+    loadScouts('#list');
+  </script>
+</body>
+</html>

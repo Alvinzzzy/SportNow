@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>SportNow – Registro Jugador</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <nav class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="index.html">
+        <img src="assets/logo.svg" alt="SportNow">
+        <strong><b>Sport</b>Now</strong>
+      </a>
+      <a href="index.html">Inicio</a>
+      <span class="nav-spacer"></span>
+      <span id="nav-user" class="muted"></span>
+      <a id="nav-login" href="login.html">Iniciar sesión</a>
+      <a id="nav-logout" href="#" style="display:none">Salir</a>
+    </div>
+  </nav>
+
+  <form class="form">
+    <h2>Registro – Deportista</h2>
+    <div class="row">
+      <div>
+        <label>Nombre completo*</label>
+        <input id="name" required>
+      </div>
+      <div>
+        <label>Deporte*</label>
+        <input id="sport" placeholder="Fútbol, Baloncesto..." required>
+      </div>
+      <div>
+        <label>Género</label>
+        <select id="gender">
+          <option value="">—</option>
+          <option>masculino</option>
+          <option>femenino</option>
+          <option>otro</option>
+        </select>
+      </div>
+      <div>
+        <label>Categoría</label>
+        <input id="category" placeholder="Profesional, Sub-20...">
+      </div>
+      <div>
+        <label>Ubicación</label>
+        <input id="location" placeholder="Ciudad / País">
+      </div>
+      <div>
+        <label>Foto (opcional)</label>
+        <input id="photoFile" type="file" accept="image/*">
+      </div>
+      <div>
+        <label>Clip (opcional)</label>
+        <input id="clipFile" type="file" accept="video/*">
+      </div>
+      <div>
+        <label>Biografía</label>
+        <textarea id="bio" rows="4" placeholder="Logros, posición, trayectoria..."></textarea>
+      </div>
+      <div>
+        <label>Email*</label>
+        <input id="email" type="email" required>
+      </div>
+      <div>
+        <label>Contraseña*</label>
+        <input id="password" type="password" required>
+      </div>
+    </div>
+    <div style="margin-top:.8rem">
+      <button id="btn-register-jugador" class="btn" type="button">Crear cuenta de Jugador</button>
+    </div>
+  </form>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
